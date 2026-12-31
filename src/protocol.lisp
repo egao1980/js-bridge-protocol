@@ -26,6 +26,23 @@ returns the answer as JSON text."))
 (defgeneric bridge-name (bridge)
   (:documentation "A short string naming the kind of BRIDGE: \"loopback\", \"miser\"."))
 
+;;; Octets beside the JSON value. A bridge with no methods for these three carries them as
+;;; base64 in the JSON text.
+
+(defgeneric bridge-octets-p (bridge)
+  (:documentation "True when BRIDGE moves octet vectors itself, with BRIDGE-CALL-OCTETS
+and BRIDGE-TAKE-OCTETS. When it does not, they travel as base64.")
+  (:method ((bridge js-bridge)) nil))
+
+(defgeneric bridge-call-octets (bridge name payload octets)
+  (:documentation "BRIDGE-CALL with OCTETS, a list of simple octet vectors, beside the
+payload. JavaScript gets copies: the vectors are the caller's again on return."))
+
+(defgeneric bridge-take-octets (bridge parcel vectors)
+  (:documentation "Fill VECTORS, a list of fresh simple octet vectors, with the octets that
+JavaScript keeps under PARCEL, and let it forget them. With no VECTORS it only forgets
+them, if it has them. PARCEL and the lengths come from an answer or a message."))
+
 (defmacro with-js-bridge ((bridge) &body body)
   "Run BODY with *JS-BRIDGE* bound to BRIDGE."
   `(let ((*js-bridge* ,bridge))

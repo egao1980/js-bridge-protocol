@@ -8,6 +8,10 @@
    #:with-js-bridge
    #:bridge-call
    #:bridge-name
+   ;; for a VM glue that moves octets itself
+   #:bridge-octets-p
+   #:bridge-call-octets
+   #:bridge-take-octets
    ;; Lisp to JavaScript
    #:js-call
    #:js-call-async
