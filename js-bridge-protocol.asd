@@ -4,11 +4,13 @@
 ;;; calls for each message. No backend for a VM is in here; the loopback
 ;;; bridge (plain Lisp) is, for tests and for development on any Lisp.
 (defsystem "js-bridge-protocol"
-  :version "0.1.0"
-  :description "Calls between a Lisp image and its JavaScript host (web worker): synchronous calls, results as later messages, the message entry, a loopback bridge for tests"
+  :version "0.2.0"
+  :description "Calls between a Lisp image and its JavaScript host (web worker): synchronous calls, results as later messages, octet vectors beside the JSON value, the message entry, a loopback bridge for tests"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ((:version "json-protocol" "0.22.0"))
+  :depends-on ((:version "json-protocol" "0.22.0")
+               ;; base64: octets on a bridge that carries only text
+               (:version "encoding-protocol" "0.26.1"))
   :serial t
   :pathname "src"
   :components ((:file "package")
@@ -30,6 +32,7 @@
   :components ((:file "package")
                (:file "calls-test")
                (:file "async-test")
+               (:file "octets-test")
                (:file "messages-test")
                (:file "modules-test"))
   :perform (test-op (o c)
