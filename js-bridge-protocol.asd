@@ -12,7 +12,13 @@
   :serial t
   :pathname "src"
   :components ((:file "package")
-               (:file "protocol"))
+               (:file "protocol")
+               (:file "conditions")
+               (:file "wire")
+               (:file "calls")
+               (:file "messages")
+               (:file "modules")
+               (:file "loopback"))
   :in-order-to ((test-op (test-op "js-bridge-protocol/tests"))))
 
 (defsystem "js-bridge-protocol/tests"

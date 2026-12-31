@@ -3,7 +3,10 @@
 ;;; The shape of the contract. The brief is cl-stack docs/capabilities/js-bridge.md.
 
 (defclass js-bridge ()
-  ()
+  ((last-id :initform 0 :accessor bridge-last-id
+            :documentation "The id given out last; ids only grow.")
+   (pending :initform (make-hash-table) :reader bridge-pending
+            :documentation "Id -> PENDING-CALL."))
   (:documentation "The JavaScript host of this image. A VM glue subclasses it
 and gives BRIDGE-CALL a method."))
 
